@@ -11,8 +11,8 @@ locale                   : "en-US"
 title                    : Dani Cheng
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
+name                     : Dani Cheng
+description              : Dani Cheng - Projects and CV 
 baseurl                  : "/fa25-portfolio-dcheng993/" # Set this to your repo name 
 
 # Theme and Style
