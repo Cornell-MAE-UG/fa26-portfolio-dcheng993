@@ -15,18 +15,18 @@ image:
 **Impact:** Solving the SLF contamination would protect the wine supply chain, helping growers in New York preserve crop value while enabling processors to increase throughput, reduce labor, and lower losses, stabilizing supply for distributors and retailers. This keeps regional producers competitive, strengthens the broader agricultural economy, and ensures millions of consumers continued access to quality wine.
 
 **Concept A (Primary) - Filtering Brushes:** A car wash-like machine where rotors will brush off SLF on the conveyor belt. Brushes will be tuned in stiffness to be able to remove SLF, minimizing product loss. 
-**How it would be used (user flow):**
-Step 1: Grapes enter the post-processing conveyor belt.
-Step 2: Product passes through brush module, where brushes knock SLF off of harvested grapes.
-**Why it’s better than the status quo:** This is a mechanically simple mechanism that could prove to be effective, and it’s easily integrated into pre-existing post-harvest processing conveyors.
-**End-of-semester proof-of-concept:** A simple motor mechanism with spinning brushes, testing by modeling grapes and SLF with a force gauge to test the force of the brushes.
+\n**How it would be used (user flow):**
+\nStep 1: Grapes enter the post-processing conveyor belt.
+\nStep 2: Product passes through brush module, where brushes knock SLF off of harvested grapes.
+\n**Why it’s better than the status quo:** This is a mechanically simple mechanism that could prove to be effective, and it’s easily integrated into pre-existing post-harvest processing conveyors.
+\n**End-of-semester proof-of-concept:** A simple motor mechanism with spinning brushes, testing by modeling grapes and SLF with a force gauge to test the force of the brushes.
 
 **Concept B (Secondary) - Wind-Sorting Unit:** A controlled airflow module that removes lighter SLF from heavier grapes moving along a conveyor belt.
-**How it would be used (user flow):**
-Step 1: Grapes enter on a conveyor belt.
-Step 2: Belt passes through the wind-sorting unit, where airflow blows SLF off of grape stream.
-**Why it’s better than the status quo:** No direct contact with grapes is needed, so grapes will not be harmed during the process. The unit is easy to automate and integrate with existing processing equipment.
-**End-of-semester proof-of-concept:** An airflow unit that uses small air guns or fans to blow SLF off the grapes. Testing by simulating SLF on grapes and using airspeed sensors to measure the force of air. 
+\n**How it would be used (user flow):**
+\nStep 1: Grapes enter on a conveyor belt.
+\nStep 2: Belt passes through the wind-sorting unit, where airflow blows SLF off of grape stream.
+\n**Why it’s better than the status quo:** No direct contact with grapes is needed, so grapes will not be harmed during the process. The unit is easy to automate and integrate with existing processing equipment.
+\n**End-of-semester proof-of-concept:** An airflow unit that uses small air guns or fans to blow SLF off the grapes. Testing by simulating SLF on grapes and using airspeed sensors to measure the force of air. 
 
 **Key Risks / Unknowns:**
 * For Concept A, there could be clogging due to jamming on the conveyor belt or on the brushes. We will compare with existing designs and test with simulated grapes and SLF.
