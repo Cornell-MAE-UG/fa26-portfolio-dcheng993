@@ -15,7 +15,9 @@ image:
 **Impact:** Solving the SLF contamination would protect the wine supply chain, helping growers in New York preserve crop value while enabling processors to increase throughput, reduce labor, and lower losses, stabilizing supply for distributors and retailers. This keeps regional producers competitive, strengthens the broader agricultural economy, and ensures millions of consumers continued access to quality wine.
 
 **Concept A (Primary) - Filtering Brushes:** A car wash-like machine where rotors will brush off SLF on the conveyor belt. Brushes will be tuned in stiffness to be able to remove SLF, minimizing product loss. 
+
 **How it would be used (user flow):**
+
 Step 1: Grapes enter the post-processing conveyor belt.
 Step 2: Product passes through brush module, where brushes knock SLF off of harvested grapes.
 
