@@ -17,7 +17,7 @@ $text-color: #333;
   $background-color: #f6f1e0;
   $text-color: #1e0101;
 } @else if $color_scheme == 'custom' {
-  $primary-color: #598392;
+  $primary-color: #374f58;
   $background-color: #f6f1e0;
   $text-color: #333;
 }
@@ -33,7 +33,7 @@ h1 {
 }
 
 body {
-  font-family: "EB Garamond", 'Georgia', 'Times New Roman' serif;
+  font-family: 'Merriweather', serif;
   line-height: 1.6;
   background-color: $background-color;
   color: $text-color;
