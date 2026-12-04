@@ -3,7 +3,7 @@ layout: project
 title: Client Outline and Pitch 
 description: Pitch to Clients about Spotted Lantern Fly Removal
 technologies: 
-image: 
+image: /assets/images/grapes.jpg
 ---
 
 
