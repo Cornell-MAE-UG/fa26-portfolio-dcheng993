@@ -12,12 +12,17 @@ title                    : Dani Cheng
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : Dani Cheng
-description              : Dani Cheng - Projects and CV 
+description              : Dani Cheng - Projects
 baseurl                  : "/fa26-portfolio-dcheng993/" # Set this to your repo name 
 
 # Theme and Style
-theme: jekyll-theme-minimal
-color_scheme: light # light/default, dark, or aqua
+theme: jekyll-theme-dinky
+color_scheme: dark # light/default, dark, or aqua
+
+@import "{{ site.theme }}";
+.markdown-body {
+  font-family: 'Times New Roman', Times, serif;
+}
 
 sass:
   style: compressed
