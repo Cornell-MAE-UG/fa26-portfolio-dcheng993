@@ -1,9 +1,9 @@
 ---
 layout: project
-title: Systems Final Groupwork
+title: MAE 3270 Torque Wrench Design
 description: Wrench Design
 technologies: 
-image: 
+image: assets/images/wrench.jpg
 ---
 
 
