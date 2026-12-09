@@ -7,45 +7,61 @@ image: assets/images/hotairballoon.jpg
 ---
 
 
-*** MAE 3260 Final Group Work: Exploring a System of Interest Report ***
+**MAE 3260 Final Group Work: Exploring a System of Interest Report**
 
-*** Overall Physics Behind a Hot Air Balloon ***
+**Overall Physics Behind a Hot Air Balloon**
 
 A hot air balloon works based on the principles of buoyancy, which is the upward force exerted on an object when it displaces the surrounding fluid which creates a lift. The surrounding fluid for the hot air balloon is atmospheric air. A hot air balloon has an envelope, burner, and a basket carrying passengers and equipment. The burner heats the air inside the envelope which causes the temperature to increase and the density of the air to decrease. The relationship between pressure, temperature, and density is related through the ideal gas law formula
+
 PV = mRT
 
 Rearranging this formula for density, the formula is now
+
 ρ = PRT
+
 where P is air pressure, R is specific gas constant, and T is absolute temperature. As the pressure inside the balloon envelope is approximately equal to the atmospheric pressure, increasing the temperature of the air inside the balloon envelope causes the density of the air to decrease. This difference in density causes the balloon to have a lift force and rise. 
 
 According to Archimedes’ Principles, the buoyancy force is equal to the weight of the fluid displaced by the object, in this case a hot air balloon.
+
 FB=gVdisplaced
+
 where density is the density of the surrounding air, V is the volume displaced by the hot air balloon, and g is the gravitational acceleration. The weight of the hot air balloon is inside the envelope is 
+
 Wair=gV.
 
 The balloon has to support the weight of the envelope, basket, passengers, ballast, and burners. Therefore, the overall vertical motion depends on the difference between the buoyancy force and the total weight. When the buoyancy force is greater than the total weight an upwards lift force is created and the balloon accelerates upwards. When the buoyant force is equal to the total weight the hot air balloon is in vertical equilibrium. When the buoyancy force is less than the total weight an downwards force is created and the balloon accelerates downwards. 
 
 To create a mathematical model to represent the hot air balloon we can treat the balloon as a single body that moves vertically. The forces acting on the balloon are:
 
-*** Buoyancy Force ***: acts upwards due to the surrounding air displaced by the balloon
-*** Gravitational Force ****: acts downwards due to the total mass of the balloon, passengers, basket, etc.
-*** Air Resistance ***: opposes the balloon's vertical motion. When the balloon moves upwards, the drag acts downwards. When the balloon moves downwards, the drag acts upwards.
+**Buoyancy Force**: acts upwards due to the surrounding air displaced by the balloon
+
+**Gravitational Force**: acts downwards due to the total mass of the balloon, passengers, basket, etc.
+
+**Air Resistance**: opposes the balloon's vertical motion. When the balloon moves upwards, the drag acts downwards. When the balloon moves downwards, the drag acts upwards.
+
 The total weight of the balloon can be represented as W=(ms+V)g where ms represents the combined mass of the balloon structure, basket, passengers, and ballast. Using Newton’s second law, the vertical force balance becomes
+
 mÿ=Fb-W-Fd 
 
 Substituting the expression for buoyancy and weight and simplifying the equations gives: 
+
 mÿ=gV(a-)-msg-Fd
 
 This equation demonstrates that the balloon’s acceleration depends on the density difference between the surrounding air and the heated air inside the envelope, along with the weight of the balloon and air resistance. 
 For our mathematical model, air resistance is approximated as being proportional to vertical velocity: 
+
 Fd=bẏ
 
 Where b is a damping coefficient that represents resistance from the surrounding air. Substituting this into the mathematical model and simplifying the equation gives:
+
 mÿ=gV(a-)-msg-bẏ 
+
 F=gV(a-)-msg
+
 mÿ = F - bẏ
 
 To develop our mathematical model further, the density of the heated air can be expressed using the ideal gas law giving the equation:
+
 mÿ=gV(a-PRT)-msg-bẏ
 
 This equation connects the internal air temperature to the vertical acceleration of the balloon. Increasing the internal temperature decreases the internal air density, increases the net upward force, and causes the balloon to rise. For the simplified model, the mass m and the balloon volume V are assumed to be constant. 
@@ -54,7 +70,7 @@ The physics of a hot air balloon can be represented mathematically using the ide
 
 The equations above are a simplified model. They assume approximately constant balloon volume, and mass, equal internal and external pressure, uniform internal temperature, and linear drag. A real balloon has additional effects, including changing atmospheric conditions with altitude, nonuniform temperature, and nonlinear drag. 
 
-*** Introducing Block Diagrams ***
+**Introducing Block Diagrams**
 
 We represent the system with block diagrams, which makes it easy to change parameters, add a controller, or introduce disturbances. Creating block diagrams in Simulink lets us simulate and plot the system's response, so we can see how it changes with different parameters and inputs.
 
@@ -78,7 +94,7 @@ The same method of creating block diagrams was applied to create representations
 
 
 
-*** Open Loop vs Closed Loop ***
+**Open Loop vs Closed Loop**
 
 We compared how an open-loop force command and a closed-loop PID controller move a hot air balloon to a new height and hold it there when an external force (force of buoyancy by modulating burner) is applied. We chose to model our balloon parameters after the Cameron Balloons A-105 because Cameron publishes the envelope dimensions needed to estimate vertical drag [4]
 
@@ -119,11 +135,11 @@ For the 0-200 m climb, both the precomputed open-loop force schedule and the PID
 For the 0-200 m climb, the PID controller met both project success criteria at nominal drag and with 10% higher drag. From the plots, it entered and stayed within ±2 m of the target about 154–155 s after liftoff at nominal drag and 165 s after liftoff with higher drag, meeting the 168 s limit in both cases. Overshoot stayed below the 5 m limit. Open-loop control also met both criteria at nominal drag, but with 10% higher drag it leveled off near 182 m and never entered the settling band. The PID controller met the criteria with the same gains in both runs, showing that feedback made altitude tracking less sensitive to errors in the drag estimate.
 
 
-*** Varying Steady State Behavior and System Response ***
+**Varying Steady State Behavior and System Response**
 
 Given the previous discussions about the system and the transfer function G(s) = Y(s)F(s) =1(ms² + bs) = 1[s(ms + b)], with m = 3750 kg and b = 78.2 N · s/m, there are several ways to theoretically approach flying a hot air balloon. Within system dynamics, there are several different inputs for a function: impulse, step, and sinusoidal. These three basic inputs can be represented within our hot air balloon and will yield different steady state responses and heights.
 
-*** Impulse Input ***
+**Impulse Input**
 An impulse input of F(s) = A N · s would be represented as a short blast of the burner within the hot air balloon. The system response can be represented by Y(s) = Ab(1s-1s + b/m) which when taken the inverse Laplace of yields y(t) = Ab(1-e-(b/m)t). Using the final value theorem, the steady state value of the height of the hot air balloon would be yss=Ab where A is the impulse in N · s and b is the linear drag coefficient in N · s/m. In order to achieve the parameter of 200 meter steady state, A must equal 15,640 N · s and the time to reach steady state is around 250 seconds.
 
 The system response is shown in the figure below:
@@ -134,7 +150,7 @@ Figure 6: Impulse Response of System
 
 However, it is clear that in real life, a hot air balloon would not rise due to an impulse input. Our system represents that it does due to several factors including we represented drag as a linear force, we did not account for any friction in the air, the hot air balloon is already inflated, and there is no extra impulse needed to get the hot air balloon off the ground. All these factors play into a real life situation, and therefore with those factored in the responses would be vastly different. In this scenario though, those assumptions are made and therefore the system responses remain different.
 
-*** Step Input ***
+**Step Input**
 A step input of F(s) = U0s  would be represented as turning the burner on and letting it stay on to produce a steady force. The system can be represented as Y(s) =U0s2(ms + b) which when taken the inverse Laplace of yields y(t) = U0bt -U0mb2(1-e-(b/m)t) . Because the system does not have an integrator, the hot air balloon will continue to an altitude of infinity with this input. Based on the force limit we derived, U0 = 156.4 N, the balloon reaches the desired ascension speed of 2 m/s after 192 seconds.
 
 The system response is shown in the figure below:
@@ -143,7 +159,7 @@ assets/images/step_input.png
 
 Figure 7: Step Response of a System.
 
-*** Sinusoidal Input ***
+**Sinusoidal Input**
 A sinusoidal input of f(t) = U0sin(t) would be represented as periodically firing the burner to maintain the current altitude, which is the most realistic option on how hot air balloons are operated in real life. The system can be represented as Y(s) =U0s(ms + b)(s2+2) which when yields a steady state equation of yss(t) =U0|G(j)|sin(t +∠G(j)) where |G(j)| = 1b2+(m)2 and ∠G(j)=-90-tan-1(mb). Cycling the burner at higher frequencies would result in smaller oscillations around the steady state.
 
 The system response is shown in the figure below:
@@ -158,7 +174,7 @@ A real hot balloon would use a mixture of these inputs in order to rise to a cer
 
 
 
-*** References ***
+**References**
 [1]
 “Hot Air Balloon Physics,” Real World Physics Problems, 2019. https://www.real-world-physics-problems.com/hot-air-balloon-physics.html (accessed Dec. 07, 2026).
 [2]
