@@ -23,11 +23,11 @@ where P is air pressure, R is specific gas constant, and T is absolute temperatu
 
 According to Archimedes’ Principles, the buoyancy force is equal to the weight of the fluid displaced by the object, in this case a hot air balloon.
 
-FB=gVdisplaced
+FB = gVdisplaced
 
 where density is the density of the surrounding air, V is the volume displaced by the hot air balloon, and g is the gravitational acceleration. The weight of the hot air balloon is inside the envelope is 
 
-Wair=gV.
+Wair = gV.
 
 The balloon has to support the weight of the envelope, basket, passengers, ballast, and burners. Therefore, the overall vertical motion depends on the difference between the buoyancy force and the total weight. When the buoyancy force is greater than the total weight an upwards lift force is created and the balloon accelerates upwards. When the buoyant force is equal to the total weight the hot air balloon is in vertical equilibrium. When the buoyancy force is less than the total weight an downwards force is created and the balloon accelerates downwards. 
 
@@ -41,28 +41,28 @@ To create a mathematical model to represent the hot air balloon we can treat the
 
 The total weight of the balloon can be represented as W=(ms+V)g where ms represents the combined mass of the balloon structure, basket, passengers, and ballast. Using Newton’s second law, the vertical force balance becomes
 
-mÿ=Fb-W-Fd 
+mÿ = Fb-W-Fd 
 
 Substituting the expression for buoyancy and weight and simplifying the equations gives: 
 
-mÿ=gV(a-)-msg-Fd
+mÿ = gV(a-)-msg-Fd
 
 This equation demonstrates that the balloon’s acceleration depends on the density difference between the surrounding air and the heated air inside the envelope, along with the weight of the balloon and air resistance. 
 For our mathematical model, air resistance is approximated as being proportional to vertical velocity: 
 
-Fd=bẏ
+Fd = bẏ
 
 Where b is a damping coefficient that represents resistance from the surrounding air. Substituting this into the mathematical model and simplifying the equation gives:
 
-mÿ=gV(a-)-msg-bẏ 
+mÿ = gV(a-)-msg-bẏ 
 
-F=gV(a-)-msg
+F = gV(a-)-msg
 
 mÿ = F - bẏ
 
 To develop our mathematical model further, the density of the heated air can be expressed using the ideal gas law giving the equation:
 
-mÿ=gV(a-PRT)-msg-bẏ
+mÿ = gV(a-PRT)-msg-bẏ
 
 This equation connects the internal air temperature to the vertical acceleration of the balloon. Increasing the internal temperature decreases the internal air density, increases the net upward force, and causes the balloon to rise. For the simplified model, the mass m and the balloon volume V are assumed to be constant. 
 
@@ -104,7 +104,7 @@ I chose peak speeds for upward speed to be 2.0 m/s and 1.5 m/s downward speed. P
 
 Since we derived a linear transfer function by assuming linear drag, roughly estimating an average velocity throughout ascent/descent to be 1.0 m/s, we can calculate resulting drag to be:
  
-b= 0.5 * amb*A*Cd*v = 78.2 N*s/m
+b = 0.5 * amb*A*Cd*v = 78.2 N*s/m
 
 From our chosen peak speeds, we get a force saturation limit of 156.4 N for ascent and -117.3 N for descent from the steady-speed relationship of F = bẏ 
 
