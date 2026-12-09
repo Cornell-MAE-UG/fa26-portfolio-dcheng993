@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Systems Final Groupwork
+title: Systems Groupwork
 description: Hot Air Balloon Dissection
 technologies: 
 image: assets/images/hotairballoon.jpg

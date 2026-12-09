@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Fluid Mechanical Dissection
+title: Fluid Dissection
 description: Machine Diesection
 technologies: 
 image: assets/images/weeds.jpg
