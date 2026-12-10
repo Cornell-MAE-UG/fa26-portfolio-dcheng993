@@ -123,7 +123,7 @@ The output from the plant is continuously subtracted from the reference value to
 The final block diagram for the simple proportional controller closed-loop system with a step input looks like this:
 
 
-![Figure 1]({{ "assets/images/closed_prop.png" | relative_url }}){: class="profile-image"}
+![Figure1]({{ "assets/images/closed_prop.png" | relative_url }}){: class="projects"}
 
 **Figure 1: Closed-loop proportional control block diagram**
 
@@ -135,7 +135,7 @@ The same method of creating block diagrams was applied to create representations
 
 We compared how an open-loop force command and a closed-loop PID controller move a hot air balloon to a new height and hold it there when an external force (force of buoyancy by modulating burner) is applied. We chose to model our balloon parameters after the Cameron Balloons A-105 because Cameron publishes the envelope dimensions needed to estimate vertical drag [4]
 
-![Table 1]({{ "assets/images/table1.png" | relative_url }}){: class="profile-image"}
+![Table1]({{ "assets/images/table1.png" | relative_url }}){: class="projects"}
 
 
 I chose peak speeds for upward speed to be 2.0 m/s and 1.5 m/s downward speed. Public forums report comfortable passenger balloons limit ascent velocities to 2-3 m/s for comfort. Cameron’s published max ascent velocity is 5 m/s [7] so we are well under equipment saturation, but chosen peak speeds are treated as saturation limits since they are the bounds we chose to work with. 
@@ -151,25 +151,25 @@ From our chosen peak speeds, we get a force saturation limit of 156.4 N for asce
 The main test starts from rest at 0 m and commands a climb to 200 m, followed by an indefinitely long hold. 
 
 
-![Table 2]({{ "assets/images/table2.png" | relative_url }}){: class="profile-image"}
+![Table2]({{ "assets/images/table2.png" | relative_url }}){: class="projects"}
 
 
 With our upward force limit calculated previously, it takes about 146 seconds to reach from 0 to 200 meters if applying peak force continually. Accounting for braking as you approach reference height, we chose to add a 15% margin to lower bound time to thus choose a 2% settling time of 168 seconds.
 
-![Figure 2]({{ "assets/images/closed_PID.png" | relative_url }}){: class="profile-image"}
+![Figure2]({{ "assets/images/closed_PID.png" | relative_url }}){: class="projects"}
 
 **Figure 2: PID control block diagram**
 
-![Figure 3]({{ "assets/images/open.png" | relative_url }}){: class="profile-image"}
+![Figure3]({{ "assets/images/open.png" | relative_url }}){: class="projects"}
 
 **Figure 3: Open-loop block diagram**
 
-![Figure 4]({{ "assets/images/normal_drag.png" | relative_url }}){: class="profile-image"}
+![Figure4]({{ "assets/images/normal_drag.png" | relative_url }}){: class="projects"}
 
 
 **Figure 4: PID vs Open-Loop at nominal drag**
 
-![Figure 5]({{ "assets/images/higher_drag.png" | relative_url }}){: class="profile-image"}
+![Figure5]({{ "assets/images/higher_drag.png" | relative_url }}){: class="projects"}
 
 **Figure 5: PID vs Open-Loop at 10% extra drag**
 
@@ -194,7 +194,7 @@ An impulse input of $F(s) = (A) N · s$ would be represented as a short blast of
 
 The system response is shown in the figure below:
 
-![Figure 6]({{ "assets/images/impulse_input.png" | relative_url }}){: class="profile-image"}
+![Figure6]({{ "assets/images/impulse_input.png" | relative_url }}){: class="projects"}
 
 
 
@@ -209,7 +209,7 @@ A step input of $F(s) = U_0/s$  would be represented as turning the burner on an
 The system response is shown in the figure below:
 
 
-![Figure 7]({{ "assets/images/step_input.png" | relative_url }}){: class="profile-image"}
+![Figure7]({{ "assets/images/step_input.png" | relative_url }}){: class="projects"}
 
 
 **Figure 7: Step Response of a System.**
@@ -233,7 +233,7 @@ where $|G(j)| = 1/(ω (b^2+(mω)^2)^{1/2})$ and $∠G(j)=-90-tan^{-1}(mω/b)$. C
 The system response is shown in the figure below:
 
 
-![Figure 8]({{ "assets/images/sin_input.png" | relative_url }}){: class="profile-image"}
+![Figure8]({{ "assets/images/sin_input.png" | relative_url }}){: class="projects"}
 
 **Figure 8: Sinusoidal Response of a System**
 
