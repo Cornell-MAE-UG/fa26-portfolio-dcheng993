@@ -47,7 +47,7 @@ The total weight of the balloon can be represented as
 
 $$W = (m_s + \rho V)g$$
 
-where $m_s$ represents the combined mass of the balloon structure, basket, passengers, and ballast. Using Newton’s second law, the vertical force balance becomes
+where $$m_s$$ represents the combined mass of the balloon structure, basket, passengers, and ballast. Using Newton’s second law, the vertical force balance becomes
 
 $$m\ddot{y} = F_B - W - F_d$$
 
@@ -163,7 +163,7 @@ with m = 3750 kg and b = 78.2 N · s/m, there are several ways to theoretically 
 
 **Impulse Input**
 
-An impulse input of $$F(s) = (A) N · s$$ would be represented as a short blast of the burner within the hot air balloon. The system response can be represented by $$Y(s) = \frac{A}{b}\left(\frac{1}{s} - \frac{1}{s + b/m}\right)$$ which when taken the inverse Laplace of yields $$y(t) = \frac{A}{b}\left(1 - e^{-(b/m)t}\right)$$. Using the final value theorem, the steady state value of the height of the hot air balloon would be $yss = Ab$ where A is the impulse in N · s and b is the linear drag coefficient in N · s/m. In order to achieve the parameter of 200 meter steady state, A must equal 15,640 N · s and the time to reach steady state is around 250 seconds.
+An impulse input of $$F(s) = (A) N · s$$ would be represented as a short blast of the burner within the hot air balloon. The system response can be represented by $$Y(s) = \frac{A}{b}\left(\frac{1}{s} - \frac{1}{s + b/m}\right)$$ which when taken the inverse Laplace of yields $$y(t) = \frac{A}{b}\left(1 - e^{-(b/m)t}\right)$$. Using the final value theorem, the steady state value of the height of the hot air balloon would be $$yss = Ab$$ where A is the impulse in N · s and b is the linear drag coefficient in N · s/m. In order to achieve the parameter of 200 meter steady state, A must equal 15,640 N · s and the time to reach steady state is around 250 seconds.
 
 The system response is shown in the figure below:
 
