@@ -195,9 +195,7 @@ $$Y(s) = \frac{U_0 \omega s}{(ms + b)(s^2 + \omega^2)}$$
 
 which when yields a steady state equation of 
 
-$$y_{ss}(t) = U_0 \lvert G(j\omega) \rvert \sin(\omega t + \angle G(j\omega))$$
-
-where $$\lvert G(j\omega) \rvert = \frac{1}{\omega \sqrt{b^2 + (m\omega)^2}}$$ and $$\angle G(j\omega) = -90^\circ - \tan^{-1}\left(\frac{m\omega}{b}\right)$$. Cycling the burner at higher frequencies would result in smaller oscillations around the steady state.
+$$y_{ss}(t) = U_0 \lvert G(j\omega) \rvert \sin(\omega t + \angle G(j\omega))$$ where $$\lvert G(j\omega) \rvert = \frac{1}{\omega \sqrt{b^2 + (m\omega)^2}}$$ and $$\angle G(j\omega) = -90^\circ - \tan^{-1}\left(\frac{m\omega}{b}\right)$$. Cycling the burner at higher frequencies would result in smaller oscillations around the steady state.
 
 The system response is shown in the figure below:
 
