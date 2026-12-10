@@ -16,29 +16,22 @@ image: assets/images/hotairballoon.jpg
 
 A hot air balloon works based on the principles of buoyancy, which is the upward force exerted on an object when it displaces the surrounding fluid which creates a lift. The surrounding fluid for the hot air balloon is atmospheric air. A hot air balloon has an envelope, burner, and a basket carrying passengers and equipment. The burner heats the air inside the envelope which causes the temperature to increase and the density of the air to decrease. The relationship between pressure, temperature, and density is related through the ideal gas law formula
 
-$$
-PV = mRT
-$$
+$$PV = mRT$$
+
 
 Rearranging this formula for density, the formula is now
 
-$$
-ρ = PRT
-$$
+$$\rho = \frac{P}{RT}$$
 
 where P is air pressure, R is specific gas constant, and T is absolute temperature. As the pressure inside the balloon envelope is approximately equal to the atmospheric pressure, increasing the temperature of the air inside the balloon envelope causes the density of the air to decrease. This difference in density causes the balloon to have a lift force and rise. 
 
 According to Archimedes’ Principles, the buoyancy force is equal to the weight of the fluid displaced by the object, in this case a hot air balloon.
 
-$$
-FB = gVdisplaced
-$$
+$$F_B = \rho_{air} g V_{displaced}$$
 
 where density is the density of the surrounding air, V is the volume displaced by the hot air balloon, and g is the gravitational acceleration. The weight of the hot air balloon is inside the envelope is 
 
-$$
-W_{air} = gV.
-$$
+$$W_{air} = \rho_{inside} g V$$
 
 The balloon has to support the weight of the envelope, basket, passengers, ballast, and burners. Therefore, the overall vertical motion depends on the difference between the buoyancy force and the total weight. When the buoyancy force is greater than the total weight an upwards lift force is created and the balloon accelerates upwards. When the buoyant force is equal to the total weight the hot air balloon is in vertical equilibrium. When the buoyancy force is less than the total weight an downwards force is created and the balloon accelerates downwards. 
 
@@ -51,48 +44,33 @@ To create a mathematical model to represent the hot air balloon we can treat the
 * **Air Resistance**: opposes the balloon's vertical motion. When the balloon moves upwards, the drag acts downwards. When the balloon moves downwards, the drag acts upwards.
 
 The total weight of the balloon can be represented as 
-$$
-W=(m_s+V)g
-$$ 
+
+$$W = (m_s + \rho V)g$$
 
 where $m_s$ represents the combined mass of the balloon structure, basket, passengers, and ballast. Using Newton’s second law, the vertical force balance becomes
 
-$$
-mÿ = Fb-W-Fd 
-$$
+$$m\ddot{y} = F_B - W - F_d$$
 
 Substituting the expression for buoyancy and weight and simplifying the equations gives: 
 
-$$
-mÿ = gV(a-)-msg-Fd
-$$
+$$m\ddot{y} = gV(\rho_a - \rho) - m_s g - F_d$$
 
 This equation demonstrates that the balloon’s acceleration depends on the density difference between the surrounding air and the heated air inside the envelope, along with the weight of the balloon and air resistance. 
 For our mathematical model, air resistance is approximated as being proportional to vertical velocity: 
 
-$$
-Fd = bẏ
-$$
+$$F_d = b\dot{y}$$
 
 Where b is a damping coefficient that represents resistance from the surrounding air. Substituting this into the mathematical model and simplifying the equation gives:
 
-$$
-mÿ = gV(a-)-msg-bẏ 
-$$
+$$m\ddot{y} = gV(\rho_a - \rho) - m_s g - b\dot{y}$$
 
-$$
-F = gV(a-)-msg
-$$
+$$F = gV(\rho_a - \rho) - m_s g$$
 
-$$
-mÿ = F - bẏ
-$$
+$$m\ddot{y} = F - b\dot{y}$$
 
 To develop our mathematical model further, the density of the heated air can be expressed using the ideal gas law giving the equation:
 
-$$
-mÿ = gV(a-PRT)-msg-bẏ
-$$
+$$m\ddot{y} = gV\left(\rho_a - \frac{P}{RT}\right) - m_s g - b\dot{y}$$
 
 This equation connects the internal air temperature to the vertical acceleration of the balloon. Increasing the internal temperature decreases the internal air density, increases the net upward force, and causes the balloon to rise. For the simplified model, the mass m and the balloon volume V are assumed to be constant. 
 
@@ -108,15 +86,11 @@ We represent the system with block diagrams, which makes it easy to change param
 
 In order to create a Simulink model of the system, we must first determine the plant. The plant is the physical system being controlled, represented by its transfer function G(s). In order to create a transfer function of our system, we take the net force determined from our physics analysis of the hot air balloon system. Taking the Laplace transform of the system’s governing equation with zero initial conditions gives:
 
-$$
-ℒ(mÿ = F - bẏ) =  ms²Y(s) = F(s) − bsY(s)  
-$$
+$$\mathcal{L}(m\ddot{y} = F - b\dot{y}) \implies ms^2Y(s) = F(s) - bsY(s)$$
 
 Solving for the output over the input produces the plant transfer function.
 
-$$
-G(s) = Y(s)F(s) =1(ms² + bs) = 1[s(ms + b)]
-$$
+$$G(s) = \frac{Y(s)}{F(s)} = \frac{1}{ms^2 + bs} = \frac{1}{s(ms + b)}$$
 	
 The output from the plant is continuously subtracted from the reference value to determine an error at every point in time. A gain is then applied to this error to scale the magnitude of the control input of the system depending on how close the output is to its desired value. In this most basic model, a simple proportional controller is used to scale control.
 
@@ -142,11 +116,9 @@ I chose peak speeds for upward speed to be 2.0 m/s and 1.5 m/s downward speed. P
 
 Since we derived a linear transfer function by assuming linear drag, roughly estimating an average velocity throughout ascent/descent to be 1.0 m/s, we can calculate resulting drag to be:
  
-$$
-b = 0.5 * amb*A*Cd*v = 78.2 N*s/m
-$$
+$$b = 0.5 \cdot \rho_{amb} \cdot A \cdot C_d \cdot v = 78.2\text{ N}\cdot\text{s/m}$$
 
-From our chosen peak speeds, we get a force saturation limit of 156.4 N for ascent and -117.3 N for descent from the steady-speed relationship of F = bẏ 
+From our chosen peak speeds, we get a force saturation limit of 156.4 N for ascent and -117.3 N for descent from the steady-speed relationship of $$F = b\dot{y}$$. 
 
 The main test starts from rest at 0 m and commands a climb to 200 m, followed by an indefinitely long hold. 
 
@@ -182,15 +154,16 @@ For the 0-200 m climb, the PID controller met both project success criteria at n
 ---
 
 Given the previous discussions about the system and the transfer function 
+
 $$
-G(s) = Y(s)F(s) =1(ms² + bs) = 1[s(ms + b)] 
+G(s) = \frac{Y(s)}{F(s)} = \frac{1}{ms^2 + bs} = \frac{1}{s(ms + b)}
 $$
 
 with m = 3750 kg and b = 78.2 N · s/m, there are several ways to theoretically approach flying a hot air balloon. Within system dynamics, there are several different inputs for a function: impulse, step, and sinusoidal. These three basic inputs can be represented within our hot air balloon and will yield different steady state responses and heights.
 
 **Impulse Input**
 
-An impulse input of $F(s) = (A) N · s$ would be represented as a short blast of the burner within the hot air balloon. The system response can be represented by $Y(s) = (A/b)(1/s-1/(s + b/m))$ which when taken the inverse Laplace of yields $y(t) = (A/b)(1-e^{(b/m)t})$. Using the final value theorem, the steady state value of the height of the hot air balloon would be $yss = Ab$ where A is the impulse in N · s and b is the linear drag coefficient in N · s/m. In order to achieve the parameter of 200 meter steady state, A must equal 15,640 N · s and the time to reach steady state is around 250 seconds.
+An impulse input of $$F(s) = (A) N · s$$ would be represented as a short blast of the burner within the hot air balloon. The system response can be represented by $$Y(s) = \frac{A}{b}\left(\frac{1}{s} - \frac{1}{s + b/m}\right)$$ which when taken the inverse Laplace of yields $$y(t) = \frac{A}{b}\left(1 - e^{-(b/m)t}\right)$$. Using the final value theorem, the steady state value of the height of the hot air balloon would be $yss = Ab$ where A is the impulse in N · s and b is the linear drag coefficient in N · s/m. In order to achieve the parameter of 200 meter steady state, A must equal 15,640 N · s and the time to reach steady state is around 250 seconds.
 
 The system response is shown in the figure below:
 
@@ -204,7 +177,7 @@ However, it is clear that in real life, a hot air balloon would not rise due to 
 
 **Step Input**
 
-A step input of $F(s) = U_0/s$  would be represented as turning the burner on and letting it stay on to produce a steady force. The system can be represented as $Y(s) = U_0/(s^2(ms + b))$ which when taken the inverse Laplace of yields $y(t) = (U_0/b)t - (U_0m/b^2)(1-e^{-(b/m)t})$. Because the system does not have an integrator, the hot air balloon will continue to an altitude of infinity with this input. Based on the force limit we derived, U0 = 156.4 N, the balloon reaches the desired ascension speed of 2 m/s after 192 seconds.
+A step input of $$F(s) = \frac{U_0}{s}$$ would be represented as turning the burner on and letting it stay on to produce a steady force. The system can be represented as $$Y(s) = \frac{U_0}{s^2(ms + b)}$$ which when taken the inverse Laplace of yields $$y(t) = \frac{U_0}{b}t - \frac{U_0 m}{b^2}\left(1 - e^{-(b/m)t}\right)$$. Because the system does not have an integrator, the hot air balloon will continue to an altitude of infinity with this input. Based on the force limit we derived, U0 = 156.4 N, the balloon reaches the desired ascension speed of 2 m/s after 192 seconds.
 
 The system response is shown in the figure below:
 
@@ -216,19 +189,15 @@ The system response is shown in the figure below:
 
 **Sinusoidal Input**
 
-A sinusoidal input of $f(t) = U_0sin(t)$ would be represented as periodically firing the burner to maintain the current altitude, which is the most realistic option on how hot air balloons are operated in real life. The system can be represented as 
+A sinusoidal input of $$f(t) = U_0 \sin(\omega t)$$ would be represented as periodically firing the burner to maintain the current altitude, which is the most realistic option on how hot air balloons are operated in real life. The system can be represented as 
 
-$$
-Y(s) =U_0ωs/((ms + b)(s^2+ω^2)) 
-$$
+$$Y(s) = \frac{U_0 \omega s}{(ms + b)(s^2 + \omega^2)}$$
 
 which when yields a steady state equation of 
 
-$$
-yss(t) =U_0|G(j)|sin(t + ∠G(j))
-$$ 
+$$y_{ss}(t) = U_0 \lvert G(j\omega) \rvert \sin(\omega t + \angle G(j\omega))$$
 
-where $|G(j)| = 1/(ω (b^2+(mω)^2)^{1/2})$ and $∠G(j)=-90-tan^{-1}(mω/b)$. Cycling the burner at higher frequencies would result in smaller oscillations around the steady state.
+where $$\lvert G(j\omega) \rvert = \frac{1}{\omega \sqrt{b^2 + (m\omega)^2}}$$ and $$\angle G(j\omega) = -90^\circ - \tan^{-1}\left(\frac{m\omega}{b}\right)$$. Cycling the burner at higher frequencies would result in smaller oscillations around the steady state.
 
 The system response is shown in the figure below:
 
